@@ -1,110 +1,210 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>گزارش مدیریتی آلارم‌های ساخت</title>
-<style>
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>گزارش مدیریتی آلارم‌های ساخت</title><style>
 :root{
- --bg:#eef2f6;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--info:#1d4ed8;--infobg:#dbeafe;
+ --bg:#eef2f6;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;
+ --ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;
+ --bad:#b91c1c;--badbg:#fee2e2;--info:#1d4ed8;--infobg:#dbeafe;
+ --ntr:#334155;--ntrbg:#f1f5f9;
 }
 html[data-theme=dark]{
- --bg:#0b1220;--card:#111c2e;--ink:#e2e8f0;--muted:#94a3b8;--line:#1f2b3e;--info:#93c5fd;--infobg:#122346;
+ --bg:#0b1220;--card:#111c2e;--ink:#e2e8f0;--muted:#94a3b8;--line:#1f2b3e;
+ --ok:#86efac;--okbg:#0f2f1d;--warn:#fcd34d;--warnbg:#3a2a0c;
+ --bad:#fca5a5;--badbg:#3a1414;--info:#93c5fd;--infobg:#122346;
+ --ntr:#cbd5e1;--ntrbg:#1b2436;
 }
 @media (prefers-color-scheme:dark){
  html:not([data-theme=light]){
-  --bg:#0b1220;--card:#111c2e;--ink:#e2e8f0;--muted:#94a3b8;--line:#1f2b3e;--info:#93c5fd;--infobg:#122346;
+  --bg:#0b1220;--card:#111c2e;--ink:#e2e8f0;--muted:#94a3b8;--line:#1f2b3e;
+  --ok:#86efac;--okbg:#0f2f1d;--warn:#fcd34d;--warnbg:#3a2a0c;
+  --bad:#fca5a5;--badbg:#3a1414;--info:#93c5fd;--infobg:#122346;
+  --ntr:#cbd5e1;--ntrbg:#1b2436;
  }
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:'Vazirmatn','IRANSans','Segoe UI',Tahoma,Arial,sans-serif;line-height:1.8;-webkit-text-size-adjust:100%}
-.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px}
+body{background:var(--bg);color:var(--ink);font-family:'Vazirmatn','IRANSans','Segoe UI',Tahoma,Arial,sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 56px}
 .org{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#dfe7f4,#cdd9ea);border:1px solid #c3cfe3;border-radius:16px;padding:10px 14px;margin-bottom:12px}
-.org-logo{flex:none;width:48px;height:48px;color:#1e8a3c}
+.org-logo{flex:none;width:44px;height:44px;color:#1e8a3c}
 .org-titles{line-height:1.55}
-.org-1{font-size:.9rem;font-weight:700;color:#333}
-.org-2{font-size:.8rem;color:#4a4a4a}
-.hero{position:relative;overflow:hidden;border-radius:20px;padding:24px 18px;color:#fff;background:linear-gradient(135deg,#0f766e,#0e7490 55%,#0369a1);box-shadow:0 14px 34px rgba(8,80,100,.28)}
+.org-1{font-size:.85rem;font-weight:700;color:#333}
+.org-2{font-size:.78rem;color:#4a4a4a}
+@media (min-width:560px){
+ .org-logo{width:56px;height:56px}
+ .org-1{font-size:1rem}
+ .org-2{font-size:.88rem}
+}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:22px 18px;color:#fff;background:linear-gradient(135deg,#0f766e,#0e7490 55%,#0369a1);box-shadow:0 14px 34px rgba(8,80,100,.28)}
 .hero:after{content:'';position:absolute;left:-70px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10)}
-.hero h1{font-size:1.3rem;margin:0 0 6px;position:relative;z-index:1}
-.hero p{margin:0;font-size:.8rem;opacity:.92;position:relative;z-index:1}
-.card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
-.badge{display:inline-block;background:var(--infobg);color:var(--info);border-radius:999px;padding:4px 12px;font-size:.72rem;font-weight:700;margin-bottom:10px}
-.card h2{font-size:1rem;margin:0 0 8px}
-.card p{margin:0 0 8px;font-size:.85rem;color:var(--muted)}
-.kbd{background:rgba(15,23,42,.06);border-radius:6px;padding:1px 6px;font-size:.78rem;color:var(--ink)}
-.foot{text-align:center;color:var(--muted);font-size:.7rem;padding:20px 4px}
-.fab{position:fixed;left:14px;bottom:14px;z-index:5}
-.fab-btn{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:0 8px 22px rgba(8,80,100,.22)}
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <div class="org">
-    <svg class="org-logo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true">
-      <path d="M5 58V31l15-13 15 13v27" />
-      <path d="M26 58V25L43 10l15 15v33" />
-      <path d="M36 58V42h9v16" />
-    </svg>
-    <div class="org-titles">
-      <div class="org-1">وزارت راه و شهرسازی</div>
-      <div class="org-2">شرکت عمران شهر جدید صدرا</div>
-    </div>
-  </div>
-
-  <header class="hero">
-    <h1>گزارش مدیریتی آلارم‌های ساخت</h1>
-    <p>این صفحه به‌صورت روزانه از سامانه فناوری اطلاعات به‌روزرسانی می‌شود.</p>
-  </header>
-
-  <section class="card">
-    <span class="badge">در انتظار اولین انتشار</span>
-    <h2>هنوز گزارشی منتشر نشده است</h2>
-    <p>
-      برای انتشار گزارش، در برنامه به مسیر <span class="kbd">شهرسازی ← آلارم ساخت</span> بروید
-      و دکمهٔ <b>«انتشار در گیت‌هاب»</b> را بزنید.
-    </p>
-    <p>
-      پس از انتشار، همین آدرس طی ۱ تا ۲ دقیقه با گزارش کامل (شاخص‌ها، فیلترهای تعاملی،
-      تم روشن/تیره و نسخهٔ چاپی A4) به‌روزرسانی می‌شود.
-    </p>
-  </section>
-
-  <footer class="foot">سامانه فناوری اطلاعات — شرکت عمران شهر جدید صدرا</footer>
-</div>
-
-<div class="fab">
-  <button type="button" class="fab-btn" id="themeToggle" title="تغییر تم">🌙</button>
-</div>
-
-<script>
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.brand{font-size:.72rem;opacity:.92}
+.pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:.7rem;white-space:nowrap}
+.hero h1{font-size:1.28rem;margin:12px 0 4px;position:relative;z-index:1}
+.hero .sub{margin:0;font-size:.78rem;opacity:.92;position:relative;z-index:1}
+.hmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;position:relative;z-index:1}
+.hmeta span{background:rgba(255,255,255,.13);border-radius:10px;padding:4px 10px;font-size:.68rem}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+button.kpi{font-family:inherit;color:inherit;width:100%;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+button.kpi:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.10)}
+button.kpi.active{border-color:#0e7490;box-shadow:0 0 0 2px rgba(14,116,144,.22),0 8px 20px rgba(15,23,42,.10)}
+button.kpi:focus-visible{outline:2px solid #0e7490;outline-offset:2px}
+.kpi-v{display:block;font-size:1.45rem;font-weight:800;line-height:1.25}
+.kpi-l{display:block;font-size:.68rem;color:var(--muted);margin-top:2px}
+.filter-note{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;background:var(--infobg);color:var(--info);border-radius:12px;padding:8px 12px;font-size:.73rem;margin:0 0 14px}
+.filter-hint{opacity:.8;font-size:.66rem}
+.kpi.t-ok .kpi-v{color:var(--ok)}
+.kpi.t-warn .kpi-v{color:var(--warn)}
+.kpi.t-bad .kpi-v{color:var(--bad)}
+.kpi.t-info .kpi-v{color:var(--info)}
+.kpi.t-ntr .kpi-v{color:var(--ntr)}
+.list{display:grid;gap:12px}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 6px 18px rgba(15,23,42,.05);page-break-inside:avoid;break-inside:avoid}
+.rec-head{display:flex;align-items:flex-start;gap:10px}
+.rec-no{flex:none;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0f766e,#0e7490);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem}
+.rec-title{flex:1;min-width:0}
+.rec-title b{display:block;font-size:.92rem;overflow-wrap:anywhere}
+.rec-sub{display:block;font-size:.72rem;color:var(--muted);overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.68rem;font-weight:700;white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.chip.warn{background:var(--warnbg);color:var(--warn)}
+.chip.bad{background:var(--badbg);color:var(--bad)}
+.chip.info{background:var(--infobg);color:var(--info)}
+.chip.ntr{background:var(--ntrbg);color:var(--ntr)}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.m{min-width:0}
+.m .k{display:block;font-size:.66rem;color:var(--muted)}
+.m .v{display:block;font-size:.78rem;font-weight:600;overflow-wrap:anywhere}
+.notes{margin-top:10px;padding:10px;border-radius:10px;background:var(--ntrbg);font-size:.74rem}
+.empty{padding:30px 10px;text-align:center;color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:16px}
+.foot{text-align:center;color:var(--muted);font-size:.7rem;padding:18px 4px 6px}
+.fab{position:fixed;left:14px;bottom:14px;z-index:5;display:flex;gap:8px;align-items:center}
+.fab-btn{border:0;border-radius:999px;font-family:inherit;font-size:.75rem;font-weight:700;cursor:pointer;box-shadow:0 8px 22px rgba(8,80,100,.28)}
+.fab-btn.print{background:#0e7490;color:#fff;padding:10px 18px}
+.fab-btn.theme{width:42px;height:42px;font-size:1.05rem;line-height:1;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+@media (min-width:560px){
+ .meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:760px){
+ .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1000px){
+ .kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .meta{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@page{size:A4;margin:10mm}
+@media print{
+ .fab{display:none}
+ body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wrap{max-width:none;padding:0}
+ .hero,.rec,.kpi{box-shadow:none}
+ .rec,.kpi,.empty{background:#fff;color:#111;border-color:#d5d5d5}
+ .m .k,.kpi-l,.rec-sub,.foot{color:#555}
+ .hero{color:#fff}
+ .filter-note{display:none}
+ .kpi.t-ok .kpi-v{color:#15803d}
+ .kpi.t-warn .kpi-v{color:#b45309}
+ .kpi.t-bad .kpi-v{color:#b91c1c}
+ .kpi.t-info .kpi-v{color:#1d4ed8}
+ .kpi.t-ntr .kpi-v{color:#334155}
+ .chip.ok{background:#dcfce7;color:#15803d}
+ .chip.warn{background:#fef3c7;color:#b45309}
+ .chip.bad{background:#fee2e2;color:#b91c1c}
+ .chip.info{background:#dbeafe;color:#1d4ed8}
+ .chip.ntr{background:#f1f5f9;color:#334155}
+}
+</style></head><body><div class="wrap"><div class="org"><svg class="org-logo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true"><path d="M5 58V31l15-13 15 13v27" /><path d="M26 58V25L43 10l15 15v33" /><path d="M36 58V42h9v16" /></svg><div class="org-titles"><div class="org-1">وزارت راه و شهرسازی</div><div class="org-2">شرکت عمران شهر جدید صدرا</div></div></div><header class="hero"><div class="hero-top"><span class="brand">سامانه فناوری اطلاعات</span><span class="pill">۱۱ رکورد</span></div><h1>گزارش مدیریتی آلارم‌های ساخت</h1><p class="sub">خلاصهٔ وضعیت ساخت، پروانه و تأخیر واحدها</p><div class="hmeta"><span>۷ آذرماه ۱۴۰۵ ساعت ۱۴</span><span>همهٔ رکوردها</span></div></header><section class="kpis"><button type="button" class="kpi t-ntr" data-filter="all" aria-pressed="false"><span class="kpi-v">۱۱</span><span class="kpi-l">کل رکوردها</span></button><button type="button" class="kpi t-bad" data-filter="delayed" aria-pressed="false"><span class="kpi-v">۱</span><span class="kpi-l">تأخیر دارد</span></button><button type="button" class="kpi t-ok" data-filter="ontime" aria-pressed="false"><span class="kpi-v">۱۰</span><span class="kpi-l">تأخیر ندارد</span></button><button type="button" class="kpi t-warn" data-filter="soon" aria-pressed="false"><span class="kpi-v">۰</span><span class="kpi-l">≤ ۲۰ روز به تأخیر</span></button><button type="button" class="kpi t-ok" data-filter="built" aria-pressed="false"><span class="kpi-v">۱</span><span class="kpi-l">ساخته شده</span></button><button type="button" class="kpi t-warn" data-filter="building" aria-pressed="false"><span class="kpi-v">۰</span><span class="kpi-l">در حال ساخت</span></button><button type="button" class="kpi t-bad" data-filter="notbuilt" aria-pressed="false"><span class="kpi-v">۰</span><span class="kpi-l">ساخته نشده</span></button><button type="button" class="kpi t-info" data-filter="assigned" aria-pressed="false"><span class="kpi-v">۱</span><span class="kpi-l">واگذار شده</span></button></section><div id="filter-note" class="filter-note" hidden><span id="filter-note-text"></span><span class="filter-hint">برای حذف فیلتر، دوباره روی همان کارت بزنید.</span></div><main class="list"><article class="rec" data-tags="delayed built assigned"><div class="rec-head"><span class="rec-no">۱</span><div class="rec-title"><b>فاز ۲ • ناحیه ۱۸۰ هکتاری • قطعه ۳۲۱</b><span class="rec-sub">کاربری: تجاری مسکونی • گروه: قرارداد</span></div></div><div class="tags"><span class="chip ok">ساخته شده</span><span class="chip info">واگذار شده</span><span class="chip bad">۳ ماه و ۷ روز تاخیر</span></div><div class="meta"><div class="m"><span class="k">شناسه</span><span class="v">۱۲۳۴۵۶</span></div><div class="m"><span class="k">کاربری</span><span class="v">تجاری مسکونی</span></div><div class="m"><span class="k">گروه کاربری</span><span class="v">قرارداد</span></div><div class="m"><span class="k">عرصه</span><span class="v">۷۷</span></div><div class="m"><span class="k">زیربنا</span><span class="v">۷۵۰</span></div><div class="m"><span class="k">سند</span><span class="v">۶۵۴۳۲۱</span></div><div class="m"><span class="k">شماره پروانه</span><span class="v">۴۴۵۵</span></div><div class="m"><span class="k">تاریخ پروانه</span><span class="v">۱۴۰۵/۰۱/۰۱</span></div><div class="m"><span class="k">مهلت پروانه</span><span class="v">۱۵ ماه</span></div><div class="m"><span class="k">مهلت ساخت</span><span class="v">۵ ماه</span></div><div class="m"><span class="k">شماره قرارداد</span><span class="v">۹۹۸۸</span></div><div class="m"><span class="k">تاریخ قرارداد</span><span class="v">۱۴۰۴/۰۱/۰۱</span></div></div><div class="notes"><b>توضیحات: </b>همین</div></article><article class="rec" data-tags="ontime"><div class="rec-head"><span class="rec-no">۲</span><div class="rec-title"><b>فاز ۷ • ناحیه ۷ • قطعه ۷</b><span class="rec-sub">کاربری: تجاری مسکونی</span></div></div><div class="tags"></div><div class="meta"><div class="m"><span class="k">شناسه</span><span class="v">—</span></div><div class="m"><span class="k">کاربری</span><span class="v">تجاری مسکونی</span></div><div class="m"><span class="k">گروه کاربری</span><span class="v">—</span></div><div class="m"><span class="k">عرصه</span><span class="v">—</span></div><div class="m"><span class="k">زیربنا</span><span class="v">—</span></div><div class="m"><span class="k">سند</span><span class="v">—</span></div><div class="m"><span class="k">شماره پروانه</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت ساخت</span><span class="v">—</span></div><div class="m"><span class="k">شماره قرارداد</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ قرارداد</span><span class="v">—</span></div></div></article><article class="rec" data-tags="ontime"><div class="rec-head"><span class="rec-no">۳</span><div class="rec-title"><b>فاز ۹ • ناحیه ۹ • قطعه ۹</b><span class="rec-sub">کاربری: ۹</span></div></div><div class="tags"></div><div class="meta"><div class="m"><span class="k">شناسه</span><span class="v">—</span></div><div class="m"><span class="k">کاربری</span><span class="v">۹</span></div><div class="m"><span class="k">گروه کاربری</span><span class="v">—</span></div><div class="m"><span class="k">عرصه</span><span class="v">—</span></div><div class="m"><span class="k">زیربنا</span><span class="v">—</span></div><div class="m"><span class="k">سند</span><span class="v">—</span></div><div class="m"><span class="k">شماره پروانه</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت ساخت</span><span class="v">—</span></div><div class="m"><span class="k">شماره قرارداد</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ قرارداد</span><span class="v">—</span></div></div></article><article class="rec" data-tags="ontime"><div class="rec-head"><span class="rec-no">۴</span><div class="rec-title"><b>فاز ۲۲ • ناحیه ۲۲ • قطعه ۲۲</b><span class="rec-sub">کاربری: ۲۲</span></div></div><div class="tags"></div><div class="meta"><div class="m"><span class="k">شناسه</span><span class="v">—</span></div><div class="m"><span class="k">کاربری</span><span class="v">۲۲</span></div><div class="m"><span class="k">گروه کاربری</span><span class="v">—</span></div><div class="m"><span class="k">عرصه</span><span class="v">—</span></div><div class="m"><span class="k">زیربنا</span><span class="v">—</span></div><div class="m"><span class="k">سند</span><span class="v">—</span></div><div class="m"><span class="k">شماره پروانه</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت ساخت</span><span class="v">—</span></div><div class="m"><span class="k">شماره قرارداد</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ قرارداد</span><span class="v">—</span></div></div></article><article class="rec" data-tags="ontime"><div class="rec-head"><span class="rec-no">۵</span><div class="rec-title"><b>فاز ۰۰ • ناحیه ۰۰ • قطعه ۰۰</b><span class="rec-sub">کاربری: ۰۰</span></div></div><div class="tags"></div><div class="meta"><div class="m"><span class="k">شناسه</span><span class="v">—</span></div><div class="m"><span class="k">کاربری</span><span class="v">۰۰</span></div><div class="m"><span class="k">گروه کاربری</span><span class="v">—</span></div><div class="m"><span class="k">عرصه</span><span class="v">—</span></div><div class="m"><span class="k">زیربنا</span><span class="v">—</span></div><div class="m"><span class="k">سند</span><span class="v">—</span></div><div class="m"><span class="k">شماره پروانه</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت ساخت</span><span class="v">—</span></div><div class="m"><span class="k">شماره قرارداد</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ قرارداد</span><span class="v">—</span></div></div></article><article class="rec" data-tags="ontime"><div class="rec-head"><span class="rec-no">۶</span><div class="rec-title"><b>فاز ۱ • ناحیه ۱ • قطعه ۱</b><span class="rec-sub">کاربری: ۱</span></div></div><div class="tags"></div><div class="meta"><div class="m"><span class="k">شناسه</span><span class="v">—</span></div><div class="m"><span class="k">کاربری</span><span class="v">۱</span></div><div class="m"><span class="k">گروه کاربری</span><span class="v">—</span></div><div class="m"><span class="k">عرصه</span><span class="v">—</span></div><div class="m"><span class="k">زیربنا</span><span class="v">—</span></div><div class="m"><span class="k">سند</span><span class="v">—</span></div><div class="m"><span class="k">شماره پروانه</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت ساخت</span><span class="v">—</span></div><div class="m"><span class="k">شماره قرارداد</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ قرارداد</span><span class="v">—</span></div></div></article><article class="rec" data-tags="ontime"><div class="rec-head"><span class="rec-no">۷</span><div class="rec-title"><b>فاز ۲ • ناحیه ۵ • قطعه ۳</b><span class="rec-sub">کاربری: ۴</span></div></div><div class="tags"></div><div class="meta"><div class="m"><span class="k">شناسه</span><span class="v">—</span></div><div class="m"><span class="k">کاربری</span><span class="v">۴</span></div><div class="m"><span class="k">گروه کاربری</span><span class="v">—</span></div><div class="m"><span class="k">عرصه</span><span class="v">—</span></div><div class="m"><span class="k">زیربنا</span><span class="v">—</span></div><div class="m"><span class="k">سند</span><span class="v">—</span></div><div class="m"><span class="k">شماره پروانه</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت ساخت</span><span class="v">—</span></div><div class="m"><span class="k">شماره قرارداد</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ قرارداد</span><span class="v">—</span></div></div></article><article class="rec" data-tags="ontime"><div class="rec-head"><span class="rec-no">۸</span><div class="rec-title"><b>فاز ۲ • ناحیه ۲ • قطعه ۲</b><span class="rec-sub">کاربری: ۲</span></div></div><div class="tags"></div><div class="meta"><div class="m"><span class="k">شناسه</span><span class="v">—</span></div><div class="m"><span class="k">کاربری</span><span class="v">۲</span></div><div class="m"><span class="k">گروه کاربری</span><span class="v">—</span></div><div class="m"><span class="k">عرصه</span><span class="v">—</span></div><div class="m"><span class="k">زیربنا</span><span class="v">—</span></div><div class="m"><span class="k">سند</span><span class="v">—</span></div><div class="m"><span class="k">شماره پروانه</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت ساخت</span><span class="v">—</span></div><div class="m"><span class="k">شماره قرارداد</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ قرارداد</span><span class="v">—</span></div></div></article><article class="rec" data-tags="ontime"><div class="rec-head"><span class="rec-no">۹</span><div class="rec-title"><b>فاز ۳ • ناحیه ۳ • قطعه ۳</b><span class="rec-sub">کاربری: ۳</span></div></div><div class="tags"></div><div class="meta"><div class="m"><span class="k">شناسه</span><span class="v">—</span></div><div class="m"><span class="k">کاربری</span><span class="v">۳</span></div><div class="m"><span class="k">گروه کاربری</span><span class="v">—</span></div><div class="m"><span class="k">عرصه</span><span class="v">—</span></div><div class="m"><span class="k">زیربنا</span><span class="v">—</span></div><div class="m"><span class="k">سند</span><span class="v">—</span></div><div class="m"><span class="k">شماره پروانه</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت ساخت</span><span class="v">—</span></div><div class="m"><span class="k">شماره قرارداد</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ قرارداد</span><span class="v">—</span></div></div></article><article class="rec" data-tags="ontime"><div class="rec-head"><span class="rec-no">۱۰</span><div class="rec-title"><b>فاز ۴ • ناحیه ۴ • قطعه ۴</b><span class="rec-sub">کاربری: ۴</span></div></div><div class="tags"></div><div class="meta"><div class="m"><span class="k">شناسه</span><span class="v">—</span></div><div class="m"><span class="k">کاربری</span><span class="v">۴</span></div><div class="m"><span class="k">گروه کاربری</span><span class="v">—</span></div><div class="m"><span class="k">عرصه</span><span class="v">—</span></div><div class="m"><span class="k">زیربنا</span><span class="v">—</span></div><div class="m"><span class="k">سند</span><span class="v">—</span></div><div class="m"><span class="k">شماره پروانه</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت ساخت</span><span class="v">—</span></div><div class="m"><span class="k">شماره قرارداد</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ قرارداد</span><span class="v">—</span></div></div></article><article class="rec" data-tags="ontime"><div class="rec-head"><span class="rec-no">۱۱</span><div class="rec-title"><b>فاز ۵۵ • ناحیه ۵۵ • قطعه ۵۵</b><span class="rec-sub">کاربری: ۵۵</span></div></div><div class="tags"></div><div class="meta"><div class="m"><span class="k">شناسه</span><span class="v">—</span></div><div class="m"><span class="k">کاربری</span><span class="v">۵۵</span></div><div class="m"><span class="k">گروه کاربری</span><span class="v">—</span></div><div class="m"><span class="k">عرصه</span><span class="v">—</span></div><div class="m"><span class="k">زیربنا</span><span class="v">—</span></div><div class="m"><span class="k">سند</span><span class="v">—</span></div><div class="m"><span class="k">شماره پروانه</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت پروانه</span><span class="v">—</span></div><div class="m"><span class="k">مهلت ساخت</span><span class="v">—</span></div><div class="m"><span class="k">شماره قرارداد</span><span class="v">—</span></div><div class="m"><span class="k">تاریخ قرارداد</span><span class="v">—</span></div></div></article><div id="no-match" class="empty" style="display:none;grid-column:1/-1">موردی با این فیلتر پیدا نشد.</div></main><footer class="foot">این گزارش به‌صورت خودکار از سامانه فناوری اطلاعات تولید شده است.</footer></div><div class="fab"><button type="button" class="fab-btn print" onclick="window.print()">چاپ / ذخیره PDF</button><button type="button" class="fab-btn theme" id="themeToggle" title="تغییر تم">🌙</button></div><script>
 (function(){
-  var root = document.documentElement;
-  var btn = document.getElementById('themeToggle');
-  var media = window.matchMedia('(prefers-color-scheme: dark)');
-  try {
-    var saved = localStorage.getItem('pdfReportTheme');
-    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
-  } catch (e) { }
-  function isDark(){
-    var t = root.getAttribute('data-theme');
-    return t ? t === 'dark' : media.matches;
+  var fa = function(n){ return String(n).replace(/[0-9]/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[+d]; }); };
+  var cards = Array.prototype.slice.call(document.querySelectorAll('button.kpi[data-filter]'));
+  var recs = Array.prototype.slice.call(document.querySelectorAll('.rec'));
+  var note = document.getElementById('filter-note');
+  var noteText = document.getElementById('filter-note-text');
+  var noMatch = document.getElementById('no-match');
+  var current = 'all';
+
+  function filterName(f){
+    switch (f) {
+      case 'delayed': return 'تأخیر دارد';
+      case 'ontime': return 'تأخیر ندارد';
+      case 'soon': return 'نزدیک به تأخیر (≤ ۲۰ روز)';
+      case 'built': return 'ساخته شده';
+      case 'building': return 'در حال ساخت';
+      case 'notbuilt': return 'ساخته نشده';
+      case 'assigned': return 'واگذار شده';
+      default: return 'همهٔ رکوردها';
+    }
   }
-  function paint(){
-    var dark = isDark();
-    btn.textContent = dark ? '☀️' : '🌙';
-    btn.title = dark ? 'تغییر به تم روشن' : 'تغییر به تم تیره';
+
+  function apply(filter){
+    current = filter;
+    var shown = 0;
+    recs.forEach(function(r){
+      var tags = (r.getAttribute('data-tags') || '').split(' ');
+      var ok = filter === 'all' || tags.indexOf(filter) !== -1;
+      r.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    cards.forEach(function(c){
+      var on = c.getAttribute('data-filter') === filter;
+      c.classList.toggle('active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (noMatch) noMatch.style.display = (filter !== 'all' && shown === 0) ? '' : 'none';
+    if (note) {
+      if (filter === 'all') {
+        note.hidden = true;
+      } else {
+        note.hidden = false;
+        if (noteText) noteText.textContent = 'فیلتر فعال: ' + filterName(filter) + ' — ' + fa(shown) + ' رکورد';
+      }
+    }
   }
-  btn.addEventListener('click', function(){
-    var next = isDark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('pdfReportTheme', next); } catch (e) { }
-    paint();
+
+  cards.forEach(function(c){
+    c.addEventListener('click', function(){
+      var f = c.getAttribute('data-filter');
+      apply(f === current && f !== 'all' ? 'all' : f);
+    });
   });
-  paint();
+
+  // ---------- تم روشن / تیره ----------
+  var rootEl = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+
+  try {
+    var savedTheme = localStorage.getItem('pdfReportTheme');
+    if (savedTheme === 'dark' || savedTheme === 'light') rootEl.setAttribute('data-theme', savedTheme);
+  } catch (e) { }
+
+  function isDark() {
+    var t = rootEl.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return media.matches;
+  }
+
+  function paintTheme() {
+    if (!themeBtn) return;
+    var dark = isDark();
+    themeBtn.textContent = dark ? '☀️' : '🌙';
+    themeBtn.title = dark ? 'تغییر به تم روشن' : 'تغییر به تم تیره';
+    themeBtn.setAttribute('aria-label', themeBtn.title);
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      rootEl.setAttribute('data-theme', next);
+      try { localStorage.setItem('pdfReportTheme', next); } catch (e) { }
+      paintTheme();
+    });
+  }
+
+  if (media.addEventListener) media.addEventListener('change', paintTheme);
+  else if (media.addListener) media.addListener(paintTheme);
+
+  paintTheme();
 })();
-</script>
-</body>
-</html>
+</script></body></html>
