@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش مدیریتی آلارم‌های ساخت</title>
+<style>
+:root{
+ --bg:#eef2f6;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--info:#1d4ed8;--infobg:#dbeafe;
+}
+html[data-theme=dark]{
+ --bg:#0b1220;--card:#111c2e;--ink:#e2e8f0;--muted:#94a3b8;--line:#1f2b3e;--info:#93c5fd;--infobg:#122346;
+}
+@media (prefers-color-scheme:dark){
+ html:not([data-theme=light]){
+  --bg:#0b1220;--card:#111c2e;--ink:#e2e8f0;--muted:#94a3b8;--line:#1f2b3e;--info:#93c5fd;--infobg:#122346;
+ }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:'Vazirmatn','IRANSans','Segoe UI',Tahoma,Arial,sans-serif;line-height:1.8;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 60px}
+.org{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#dfe7f4,#cdd9ea);border:1px solid #c3cfe3;border-radius:16px;padding:10px 14px;margin-bottom:12px}
+.org-logo{flex:none;width:48px;height:48px;color:#1e8a3c}
+.org-titles{line-height:1.55}
+.org-1{font-size:.9rem;font-weight:700;color:#333}
+.org-2{font-size:.8rem;color:#4a4a4a}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:24px 18px;color:#fff;background:linear-gradient(135deg,#0f766e,#0e7490 55%,#0369a1);box-shadow:0 14px 34px rgba(8,80,100,.28)}
+.hero:after{content:'';position:absolute;left:-70px;bottom:-110px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.10)}
+.hero h1{font-size:1.3rem;margin:0 0 6px;position:relative;z-index:1}
+.hero p{margin:0;font-size:.8rem;opacity:.92;position:relative;z-index:1}
+.card{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+.badge{display:inline-block;background:var(--infobg);color:var(--info);border-radius:999px;padding:4px 12px;font-size:.72rem;font-weight:700;margin-bottom:10px}
+.card h2{font-size:1rem;margin:0 0 8px}
+.card p{margin:0 0 8px;font-size:.85rem;color:var(--muted)}
+.kbd{background:rgba(15,23,42,.06);border-radius:6px;padding:1px 6px;font-size:.78rem;color:var(--ink)}
+.foot{text-align:center;color:var(--muted);font-size:.7rem;padding:20px 4px}
+.fab{position:fixed;left:14px;bottom:14px;z-index:5}
+.fab-btn{width:42px;height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.05rem;cursor:pointer;box-shadow:0 8px 22px rgba(8,80,100,.22)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="org">
+    <svg class="org-logo" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 58V31l15-13 15 13v27" />
+      <path d="M26 58V25L43 10l15 15v33" />
+      <path d="M36 58V42h9v16" />
+    </svg>
+    <div class="org-titles">
+      <div class="org-1">وزارت راه و شهرسازی</div>
+      <div class="org-2">شرکت عمران شهر جدید صدرا</div>
+    </div>
+  </div>
+
+  <header class="hero">
+    <h1>گزارش مدیریتی آلارم‌های ساخت</h1>
+    <p>این صفحه به‌صورت روزانه از سامانه فناوری اطلاعات به‌روزرسانی می‌شود.</p>
+  </header>
+
+  <section class="card">
+    <span class="badge">در انتظار اولین انتشار</span>
+    <h2>هنوز گزارشی منتشر نشده است</h2>
+    <p>
+      برای انتشار گزارش، در برنامه به مسیر <span class="kbd">شهرسازی ← آلارم ساخت</span> بروید
+      و دکمهٔ <b>«انتشار در گیت‌هاب»</b> را بزنید.
+    </p>
+    <p>
+      پس از انتشار، همین آدرس طی ۱ تا ۲ دقیقه با گزارش کامل (شاخص‌ها، فیلترهای تعاملی،
+      تم روشن/تیره و نسخهٔ چاپی A4) به‌روزرسانی می‌شود.
+    </p>
+  </section>
+
+  <footer class="foot">سامانه فناوری اطلاعات — شرکت عمران شهر جدید صدرا</footer>
+</div>
+
+<div class="fab">
+  <button type="button" class="fab-btn" id="themeToggle" title="تغییر تم">🌙</button>
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('themeToggle');
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+  try {
+    var saved = localStorage.getItem('pdfReportTheme');
+    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  } catch (e) { }
+  function isDark(){
+    var t = root.getAttribute('data-theme');
+    return t ? t === 'dark' : media.matches;
+  }
+  function paint(){
+    var dark = isDark();
+    btn.textContent = dark ? '☀️' : '🌙';
+    btn.title = dark ? 'تغییر به تم روشن' : 'تغییر به تم تیره';
+  }
+  btn.addEventListener('click', function(){
+    var next = isDark() ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('pdfReportTheme', next); } catch (e) { }
+    paint();
+  });
+  paint();
+})();
+</script>
+</body>
+</html>
